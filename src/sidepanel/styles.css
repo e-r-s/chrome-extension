@@ -1,0 +1,519 @@
+:root {
+  --bg: #0b1020;
+  --bg-soft: #11182c;
+  --panel: #131b31;
+  --panel-2: #18233e;
+  --text: #e7ecf7;
+  --text-muted: #99a8c6;
+  --border: #263455;
+  --accent: #4b89ff;
+  --accent-2: #3f74d6;
+  --danger: #c54f64;
+  --success: #2ea97a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: 'IBM Plex Sans', 'Avenir Next', 'Segoe UI', sans-serif;
+  background:
+    radial-gradient(circle at 10% -20%, #1b2750 0%, transparent 45%),
+    radial-gradient(circle at 110% -30%, #123344 0%, transparent 35%),
+    var(--bg);
+}
+
+.layout {
+  height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 10px;
+  padding: 10px;
+  min-height: 0;
+}
+
+h2 {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+button:hover {
+  background: #1f2c4d;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #0f1528;
+  color: var(--text);
+  padding: 9px 10px;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(75, 137, 255, 0.2);
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.topTabs {
+  display: flex;
+  flex-wrap: nowrap;
+  min-width: 0;
+  border: 1px solid var(--border);
+  background: #0f162a;
+  overflow-x: auto;
+}
+
+.topNavRow {
+  min-width: 0;
+}
+
+.topTabs button {
+  min-height: 38px;
+  flex: 0 0 auto;
+  min-width: 130px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 0;
+  border-top: none;
+  border-bottom: none;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  background: #0f162a;
+}
+
+.topTabs button.active {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, #3462b8 0%, var(--accent-2) 100%);
+  color: #f7fbff;
+}
+
+.panel,
+.chatLayout,
+.jobsLayout {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #151e35 0%, var(--panel) 100%);
+}
+
+.panel {
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.panelHeader,
+.sessionMenuHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+
+.checkbox input {
+  width: auto;
+}
+
+.chatLayout,
+.jobsLayout {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.chatLayout.collapsed {
+  grid-template-columns: 1fr;
+}
+
+.sessionMenu,
+.jobListPanel {
+  border-right: 1px solid var(--border);
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  min-height: 0;
+  background: rgba(8, 12, 24, 0.25);
+}
+
+.sessionList {
+  display: grid;
+  gap: 7px;
+  overflow: auto;
+}
+
+.comboButtons {
+  display: grid;
+  gap: 7px;
+  overflow: auto;
+}
+
+.comboGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.quickComboButton {
+  border-color: #36589a;
+  background: #152544;
+}
+
+.quickComboButton:hover {
+  background: #1b3360;
+}
+
+.comboRunButton {
+  min-height: 86px;
+  align-content: center;
+}
+
+.comboRunButton:disabled {
+  border-color: #4d6ca3;
+  background: #17233c;
+}
+
+.comboErrorList {
+  display: grid;
+  gap: 6px;
+}
+
+.sessionItem {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #111a2f;
+  color: var(--text);
+  text-align: left;
+  padding: 9px;
+  display: grid;
+  gap: 2px;
+}
+
+.sessionItem.active {
+  border-color: var(--accent);
+  background: #1a2a4d;
+}
+
+.sessionItem small {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+.chatMain,
+.jobEditorPanel {
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+  min-height: 0;
+}
+
+.chatMain {
+  grid-template-rows: auto 1fr auto;
+}
+
+.chatHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chatSessionToggle {
+  width: 34px;
+  min-width: 34px;
+  height: 30px;
+  padding: 6px;
+  border-radius: 8px;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+}
+
+.chatSessionToggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--text);
+}
+
+.chatSessionToggle.active {
+  border-color: var(--accent);
+  background: #1a2a4d;
+}
+
+.chatSessionTitle {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.messageList {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #0f162a;
+  padding: 14px;
+  overflow: auto;
+  min-height: 0;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.message {
+  display: flex;
+}
+
+.messageBubble {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  max-width: 100%;
+  line-height: 1.45;
+  font-size: 0.84rem;
+  word-break: break-word;
+}
+
+.message.user {
+  justify-content: flex-end;
+}
+
+.message.user .messageBubble {
+  border: 1px solid #3b63aa;
+  background: #1f3e73;
+  color: #e9f0ff;
+  max-width: min(72%, 560px);
+}
+
+.message.assistant {
+  justify-content: flex-start;
+}
+
+.message.assistant .messageBubble {
+  border: 1px solid #2a3655;
+  background: #171f34;
+  color: var(--text);
+  width: min(100%, 960px);
+}
+
+.messageBubble > *:first-child {
+  margin-top: 0;
+}
+
+.messageBubble > *:last-child {
+  margin-bottom: 0;
+}
+
+.messageBubble p,
+.messageBubble ul,
+.messageBubble ol,
+.messageBubble pre,
+.messageBubble blockquote {
+  margin: 0.45em 0;
+}
+
+.messageBubble code {
+  font-family: 'IBM Plex Mono', 'Menlo', monospace;
+  font-size: 0.8rem;
+}
+
+.messageBubble pre {
+  overflow: auto;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #2a3655;
+  background: #0e1527;
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: end;
+}
+
+.composer textarea {
+  min-height: 72px;
+  max-height: 220px;
+  line-height: 1.45;
+  resize: none;
+}
+
+.composer button {
+  min-height: 48px;
+  min-width: 72px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.tabs button.active {
+  border-color: var(--accent);
+  background: #264a88;
+}
+
+.viewer {
+  margin: 0;
+  min-height: 320px;
+  max-height: 64vh;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #0f162a;
+  color: var(--text);
+  padding: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.82rem;
+}
+
+.jobScript {
+  min-height: 230px;
+  font-family: 'IBM Plex Mono', 'Menlo', monospace;
+}
+
+.jobActions {
+  display: flex;
+  gap: 8px;
+}
+
+.comboActions {
+  display: flex;
+  gap: 8px;
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 8, 18, 0.66);
+  display: grid;
+  place-items: center;
+  z-index: 30;
+  padding: 18px;
+}
+
+.modalContent {
+  width: min(760px, 100%);
+  max-height: 82vh;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #161f37 0%, #121a2d 100%);
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.modalComboList {
+  display: grid;
+  gap: 8px;
+}
+
+.modalComboItem {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  background: #101a2f;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.modalComboItem .muted {
+  margin-top: 4px;
+}
+
+button.danger {
+  border-color: #803847;
+  background: #702f3d;
+}
+
+button.danger:hover {
+  background: #844152;
+}
+
+.muted,
+.status,
+.error {
+  margin: 0;
+  font-size: 0.76rem;
+}
+
+.muted,
+.status {
+  color: var(--text-muted);
+}
+
+.error {
+  color: var(--danger);
+}
+
+@media (max-width: 900px) {
+  .chatLayout,
+  .jobsLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .sessionMenu,
+  .jobListPanel {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sessionList {
+    max-height: 130px;
+  }
+}
